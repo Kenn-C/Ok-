@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forecast Dashboard</title>
+    <link rel="icon" href="img\1.jpg" type="image/jpeg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+  <div class="container">
+    <header class="top">
+      <div class="top-content">
+        <img src="img\2.png" alt="Logo" style="height:60px;width:auto;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1);" />
+        <div>
+          <h1>Monthly Forecast Dashboard</h1>
+          <p class="subtitle">Prophet AI — automatic predictions</p>
+        </div>
+      </div>
+      <div class="top-controls">
+        <a href="/" style="color:var(--text-muted);text-decoration:none;margin-right:10px;">← Back</a>
+        <label for="periods">Forecast months:</label>
+        <input id="periods" type="number" min="1" value="12" />
+        <button id="runBtn"><span id="runText">Generate Forecast</span><span id="spinner" style="display:none;margin-left:8px">⏳</span></button>
+      </div>
+    </header>      <main class="main-grid">
+        <section class="chart-area">
+          <div id="info" class="info">
+            <div id="rmse" class="stat">RMSE: —</div>
+            <div id="sizes" class="stat">Observations: —</div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chart"></canvas>
+          </div>
+          <div id="error" class="error"></div>
+        </section>
+
+        <aside class="side-panel">
+          <div class="card">
+            <h3>Forecast Summary</h3>
+            <div class="summary-grid">
+              <div class="summary-item"><strong id="nextValue">—</strong><span>Next period</span></div>
+              <div class="summary-item"><strong id="avgValue">—</strong><span>Average forecast</span></div>
+              <div class="summary-item"><strong id="peakValue">—</strong><span>Peak forecast</span></div>
+              <div class="summary-item"><strong id="changeValue">—</strong><span>% change (last→next)</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+                <h4>Forecast Table</h4>
+              </div>
+            <div class="table-wrap">
+              <table id="forecastTable">
+                <thead><tr><th>Month</th><th>Forecast</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <footer>Data: <code>monthly_timeseries_dataset.csv</code></footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>

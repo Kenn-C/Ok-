@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visitor Log System</title>
+  <link rel="icon" href="img\1.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container logging-container">
+    <header class="top">
+      <div class="top-content">
+        <img src="img\2.png" alt="Logo" style="height:60px;width:auto;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1);" />
+        <div>
+          <h1>Visitor Check-In</h1>
+          <p class="subtitle">Secure and professional visitor management</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="/admin-login" class="admin-link">🔐 Admin</a>
+      </div>
+    </header>
+
+    <main class="logging-grid">
+      <!-- Camera/Image on left -->
+      <section class="camera-section">
+        <div class="camera-card">
+          <h3>Visitor Photo</h3>
+          
+          <!-- Alignment Requirements Guide -->
+          <div class="alignment-guide">
+            <details>
+              <summary>📋 Face Alignment Requirements</summary>
+              <div class="guide-content">
+                <div class="requirement-item">
+                  <span class="requirement-icon">📍</span>
+                  <span class="requirement-text"><strong>Centered:</strong> Position face in center of frame</span>
+                </div>
+                <div class="requirement-item">
+                  <span class="requirement-icon">📏</span>
+                  <span class="requirement-text"><strong>Size:</strong> Face fills 30-70% of the frame</span>
+                </div>
+                <div class="requirement-item">
+                  <span class="requirement-icon">🎯</span>
+                  <span class="requirement-text"><strong>Pose:</strong> Face should be upright, minimal tilt</span>
+                </div>
+                <div class="requirement-item">
+                  <span class="requirement-icon">👁️</span>
+                  <span class="requirement-text"><strong>Eyes:</strong> Both eyes clearly visible and lit</span>
+                </div>
+                <div class="requirement-item">
+                  <span class="requirement-icon">💡</span>
+                  <span class="requirement-text"><strong>Lighting:</strong> Well-lit, no shadows on face</span>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Real-time Status Display -->
+          <div id="alignmentStatus" class="alignment-status" style="display:none;">
+            <div class="status-header">
+              <span class="status-title">🔍 Face Detection</span>
+              <span id="statusScore" class="status-score">—%</span>
+            </div>
+            <div id="statusChecks" class="status-checks">
+              <div class="check-item"><span class="check-box">○</span> <span class="check-text">Detecting...</span></div>
+            </div>
+            <div id="statusReady" class="status-ready" style="display:none;">
+              <span class="ready-badge">✓ READY TO CAPTURE</span>
+            </div>
+            <div id="statusTips" class="status-tips" style="display:none;">
+              <strong>Tips for better alignment:</strong>
+              <ul id="tipsList"></ul>
+            </div>
+          </div>
+
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <video id="cameraVideo" style="display:none;width:100%;border-radius:8px;"></video>
+            <canvas id="captureCanvas" style="display:none;"></canvas>
+            <img id="capturedImage" src="" alt="Captured visitor photo" style="display:none;width:100%;border-radius:8px;" />
+            <div class="placeholder-text">📷 Camera Feed</div>
+          </div>
+
+          <div class="camera-controls">
+            <button id="startCameraBtn" class="btn-secondary">Start Camera</button>
+            <button id="captureBtn" class="btn-primary" style="display:none;">📸 Capture Photo</button>
+            <button id="retakeBtn" class="btn-secondary" style="display:none;">Retake</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logging form on right -->
+      <section class="form-section">
+        <div class="form-card">
+          <h3>Visitor Information</h3>
+          <form id="logForm">
+            <div class="form-group">
+              <label for="name">Name *</label>
+              <input type="text" id="name" name="name" required placeholder="Full name" />
+            </div>
+
+            <div class="form-group">
+              <label for="address">Address *</label>
+              <textarea id="address" name="address" required placeholder="Street address, city, state, zip" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="purpose">Purpose of Visit *</label>
+              <input type="text" id="purpose" name="purpose" required placeholder="e.g., Meeting, Delivery, Interview" />
+            </div>
+
+            <div class="form-group">
+              <label for="time">Check-In Time *</label>
+              <input type="datetime-local" id="time" name="time" required />
+            </div>
+
+            <!-- Registered Individual Search -->
+            <div class="form-group">
+              <label for="studentSearch">Who are you visiting? *</label>
+              <input type="text" id="studentSearch" placeholder="Search for registered individual..." autocomplete="off" />
+              <div id="studentSearchResults" class="search-results"></div>
+              <input type="hidden" id="selectedStudentId" />
+              <input type="hidden" id="selectedStudentName" />
+              <div id="selectedStudentDisplay" style="color:#059669;font-weight:500;margin-top:8px;"></div>
+            </div>
+
+            <div class="form-group terms-compact">
+              <label class="terms-label">
+                <input type="checkbox" id="termsCheckbox" aria-label="I agree to the Terms and Conditions" />
+                <a href="#" id="termsLink" class="terms-link">Terms &amp; Conditions</a>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Submit Log</button>
+              <button type="button" id="notifyOfficeBtn" class="btn-secondary">Send Notification</button>
+              <button type="reset" class="btn-secondary">Clear</button>
+            </div>
+          </form>
+
+          <div id="submitMessage" class="message" style="display:none;"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Visitor Logging System — Secure Check-In</footer>
+  </div>
+
+  <script src="logging.js"></script>
+  <!-- Terms modal (will be filled on-demand) -->
+  <div id="termsModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Terms &amp; Conditions</h3>
+      </div>
+      <div id="termsModalContent" class="modal-body" style="max-height:64vh;overflow:auto;padding-top:8px;padding-bottom:8px;"></div>
+    </div>
+  </div>
+
+  <!-- Floating Notification Window -->
+  <div id="decisionNotification" class="floating-notification" style="display:none;">
+    <div class="notification-card">
+      <div class="notification-header">
+        <span class="notification-title">Notification Status</span>
+        <button class="notification-close" onclick="closeDecisionNotification()">×</button>
+      </div>
+      <div class="notification-body">
+        <div class="notification-icon" id="notificationIcon"></div>
+        <div class="notification-message" id="notificationMessage"></div>
+      </div>
+      <div class="notification-footer">
+        <button class="notification-btn" onclick="closeDecisionNotification()">Acknowledge</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

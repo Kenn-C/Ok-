@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="icon" href="img\1.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container admin-container">
+    <header class="top">
+      <div class="top-content">
+        <img src="img\1.jpg" alt="Logo" style="height:60px;width:auto;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1);" />
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p class="subtitle">Manage and review visitor logs</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="/" class="nav-link">← Back to Logging</a>
+        <button id="logoutBtn" class="admin-link">Logout</button>
+      </div>
+    </header>
+
+    <section class="filters-section">
+      <div class="filter-card">
+        <h3>View Data</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+          <button id="visitorTabBtn" class="btn-primary tab-button active" onclick="switchTab('visitors')">👥 Visitor Logs</button>
+          <button id="usersTabBtn" class="btn-secondary tab-button" onclick="switchTab('users')">📱 Mobile App Users</button>
+        </div>
+
+        <!-- VISITORS TAB -->
+        <div id="visitorsTab">
+          <h3>Filter by Timeframe</h3>
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label for="filterStart">From Date</label>
+              <input type="datetime-local" id="filterStart" />
+            </div>
+            <div class="filter-group">
+              <label for="filterEnd">To Date</label>
+              <input type="datetime-local" id="filterEnd" />
+            </div>
+            <div class="filter-group">
+              <label for="filterName">Visitor Name</label>
+              <input type="text" id="filterName" placeholder="Search by name" />
+            </div>
+            <div class="filter-actions">
+              <button id="applyFilters" class="btn-primary">Apply Filters</button>
+              <button id="resetFilters" class="btn-secondary">Reset</button>
+              <button id="exportBtn" class="btn-secondary">Export CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- USERS TAB -->
+        <div id="usersTab" style="display: none;">
+          <h3>Registered Mobile App Users</h3>
+          <div style="margin-bottom: 16px;">
+            <label for="userFilter">Filter by Role:</label>
+            <select id="userFilter" style="padding: 8px; border: 1px solid #ccc; border-radius: 8px; width: 200px;">
+              <option value="">All Users</option>
+              <option value="student">Students</option>
+              <option value="staff">Staff</option>
+              <option value="faculty">Faculty</option>
+            </select>
+            <button id="exportUsersBtn" class="btn-secondary" style="margin-left: 8px;">Export Users CSV</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logs-section">
+      <!-- VISITORS TABLE -->
+      <div id="visitorsLogsCard" class="logs-card">
+        <h3>Visitor Logs (<span id="logCount">0</span>)</h3>
+        <div class="table-container">
+          <table id="logsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Purpose</th>
+                <th>Check-In Time</th>
+                <th>Target Person</th>
+                <th>Response</th>
+                <th>Approved By</th>
+                <th>Photo</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <tr><td colspan="7" class="empty-state">Loading logs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- USERS TABLE -->
+      <div id="usersLogsCard" class="logs-card" style="display: none;">
+        <h3>Registered Mobile App Users (<span id="userCount">0</span>)</h3>
+        <div class="table-container">
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Department</th>
+                <th>Year Level</th>
+                <th>Registered Date</th>
+                <th>Notifications Received</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer>Secure Access — Authorized Personnel Only</footer>
+  </div>
+
+  <!-- Modal for full-size image view -->
+  <div id="imageModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="modalImage" src="" alt="Visitor photo" />
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

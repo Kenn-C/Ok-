@@ -1,0 +1,107 @@
+<style>
+  .terms-page{max-width:820px;margin:14px auto;font-family:inherit;color:#1f2937}
+  .terms-header{background:linear-gradient(135deg,#dc2626 0%,#991b1b 100%);padding:18px;border-radius:10px 10px 0 0;color:#fff;display:flex;align-items:center;gap:16px}
+  .terms-logo{height:56px;width:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.12);background:rgba(255,255,255,0.06);padding:6px}
+  .terms-title{margin:0;font-size:1.15rem;font-weight:800}
+  .terms-sub{margin:0;font-size:0.92rem;color:rgba(255,255,255,0.92)}
+  .terms-body{background:linear-gradient(135deg, #fff5f5 0%, #fff 50%, #ffe8e8 100%);padding:20px;border-radius:0 0 10px 10px;border:1px solid rgba(220,38,38,0.06);box-shadow:0 8px 30px rgba(220,38,38,0.04)}
+  .terms-logo-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid rgba(220,38,38,0.15)}
+  .terms-logo-header img{height:48px;width:auto;border-radius:6px;box-shadow:0 4px 12px rgba(220,38,38,0.15)}
+  .terms-body h4{color:#b91c1c;margin-top:18px}
+  .terms-body p, .terms-body li{font-size:0.95rem;line-height:1.5;color:#374151}
+  .terms-body ul{margin-left:18px}
+  .terms-footer{margin-top:18px;font-size:0.95rem;color:#6b7280}
+  @media (max-width:700px){.terms-header{flex-direction:column;align-items:flex-start}.terms-logo{height:48px}}
+</style>
+
+<div class="terms-page">
+  <div class="terms-body">
+    <div class="terms-logo-header">
+      <img src="img\2.png" alt="Logo" />
+      <div>
+        <h3 style="margin:0;color:#dc2626;font-size:1.1rem">University Visitor Log System</h3>
+        <p style="margin:4px 0 0;font-size:0.85rem;color:#991b1b">Terms & Conditions • Data Privacy Notice</p>
+      </div>
+    </div>
+    <p><strong>Last Updated:</strong> 2025</p>
+
+    <h4>1. Purpose of Data Collection</h4>
+    <p>By providing your personal information upon entry to the University, you acknowledge that the information you submit is collected for the following purposes:</p>
+    <ul>
+      <li>Verification of visitor identity</li>
+      <li>Campus safety and security</li>
+      <li>Access monitoring to University premises</li>
+      <li>Compliance with legal and regulatory requirements</li>
+      <li>Emergency or incident response and communication</li>
+    </ul>
+
+    <h4>2. Personal Data Collected</h4>
+    <p>The University may collect the following information from visitors:</p>
+    <ul>
+      <li>Full name</li>
+      <li>Address</li>
+      <li>Government-issued ID information</li>
+      <li>Facial Embeddings</li>
+      <li>Purpose of visit</li>
+      <li>Time and date of entry/exit</li>
+      <li>Other relevant information required for campus security</li>
+    </ul>
+
+    <h4>3. Legal Basis for Processing</h4>
+    <p>Personal data is collected and processed under the Data Privacy Act of 2012 (RA 10173) and is based on:</p>
+    <ul>
+      <li>Your consent upon logging into the system</li>
+      <li>The University’s legitimate interest in maintaining campus safety and security</li>
+      <li>Legal obligations and regulatory compliance</li>
+    </ul>
+
+    <h4>4. Data Storage and Retention</h4>
+    <p>Your information will be stored securely in the University’s Visitor Log System. Visitor records will be retained only for as long as necessary to fulfill their stated purposes or as required by law. After the retention period expires, your personal data will be securely disposed of.</p>
+
+    <h4>5. Data Sharing and Disclosure</h4>
+    <p>Your information will be kept confidential. It may only be shared with:</p>
+    <ul>
+      <li>Authorized University personnel</li>
+      <li>Campus security offices</li>
+      <li>Government authorities, law enforcement, or emergency responders when legally required</li>
+      <li>Third-party service providers with data-sharing agreements, solely for system maintenance or security purposes</li>
+    </ul>
+    <p>The University will not sell, distribute, or commercially exploit your personal data.</p>
+
+    <h4>6. Your Rights Under the Data Privacy Act</h4>
+    <p>As a data subject, you have the right to:</p>
+    <ul>
+      <li>Be informed about the processing of your personal data</li>
+      <li>Access your personal information</li>
+      <li>Request correction of inaccurate or incomplete data</li>
+      <li>Withdraw consent (subject to limitations)</li>
+      <li>Object to processing</li>
+      <li>Lodge complaints with the National Privacy Commission (NPC)</li>
+      <li>Request deletion, blocking, or suspension of data under lawful conditions</li>
+    </ul>
+    <p>Requests may be submitted to the University’s Data Protection Officer.</p>
+
+    <h4>7. Data Security Measures</h4>
+    <p>The University implements appropriate physical, technical, and organizational measures to protect your data from unauthorized access, alteration, disclosure, loss or destruction. These include access control, system monitoring, encryption practices, and secure storage protocols.</p>
+
+    <h4>8. Consent</h4>
+    <p>By logging your information into the University Visitor Log System, you:</p>
+    <ul>
+      <li>Confirm that the information you provide is true and correct</li>
+      <li>Voluntarily give consent for the University to collect and process your personal data</li>
+      <li>Understand and agree to these Terms &amp; Conditions and the Data Privacy Notice</li>
+    </ul>
+
+    <h4>9. Contact Information</h4>
+    <p>For questions, concerns, or data privacy requests, you may contact:</p>
+    <p class="terms-footer">Data Protection Officer (DPO)<br/>Batangas State University TNEU - Alangilan<br/>Email:<br/>Phone:</p>
+
+    <p class ="terms-footer">By clicking "I Understand" below, I hereby give my consent to the collection, use, and processing of my personal information. I understand that my data will be kept confidential and will only be used in accordance with the Data Privacy Act of 2012.</p>
+    
+    <!-- Agree button: user clicks to accept and close modal -->
+    <div style="text-align:center;margin-top:18px;">
+      <button id="termsAgreeBtn" class="btn-primary" style="padding:10px 18px;border-radius:10px;font-weight:800;">I Understand</button>
+    </div>
+  </div>
+</div>
+

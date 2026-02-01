@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#dc2626">
+    <meta name="description" content="Campus Visitor Alert - Mobile notification system for visitors">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23dc2626' width='192' height='192'/><text x='50%' y='50%' font-size='120' font-weight='bold' fill='white' text-anchor='middle' dy='0.3em'>VA</text></svg>">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Campus Visitor Alert - Mobile App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #dc2626;
+            --primary-dark: #991b1b;
+            --success-color: #059669;
+            --error-color: #ef4444;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --text-primary: #1f2937;
+            --text-muted: #6b7280;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-primary);
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+        }
+
+        .app-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .app-header p {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        /* Toggle Switch Styles */
+        .toggle-container {
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+        }
+
+        .toggle-btn {
+            padding: 12px 16px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+        }
+
+        .toggle-btn:hover:not(.active) {
+            color: var(--text-primary);
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h2 {
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .card-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-color);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-color);
+            background: white;
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-error {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .btn-error:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-small {
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #6ee7b7;
+            display: block;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+            display: block;
+        }
+
+        .notification-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .notification-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .notification-card p {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .notification-card strong {
+            color: var(--primary-dark);
+        }
+
+        .notification-actions {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .user-info {
+            background: linear-gradient(135deg, #f0fdf4 0%, #f0fdf4 100%);
+            border-left: 4px solid var(--success-color);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .user-info p {
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+
+        .user-info strong {
+            color: var(--success-color);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-muted);
+        }
+
+        .spinner {
+            border: 3px solid var(--border-color);
+            border-top: 3px solid var(--primary-color);
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 32px;
+            padding: 20px;
+        }
+
+        .tab-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            padding: 10px;
+            border: 2px solid var(--border-color);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 0;
+            }
+
+            .card {
+                border-radius: 8px;
+                padding: 16px;
+            }
+
+            .app-header {
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <h1>📱 Campus Visitor Alert</h1>
+            <p>Mobile notification system</p>
+        </div>
+
+        <!-- Registration & Login View -->
+        <div id="authView" class="view active">
+            <!-- Toggle Buttons -->
+            <div class="toggle-container">
+                <button class="toggle-btn active" id="registerToggle" onclick="toggleAuthMode('register')">📝 Create Account</button>
+                <button class="toggle-btn" id="loginToggle" onclick="toggleAuthMode('login')">🔐 Log In</button>
+            </div>
+
+            <!-- Registration Form -->
+            <div id="registerForm" class="view active">
+                <div class="card">
+                    <h2>Create Account</h2>
+                    <p class="card-subtitle">Register to receive visitor notifications</p>
+
+                    <div id="regMessage" class="message"></div>
+
+                    <form id="registrationFormEl">
+                        <div class="form-group">
+                            <label for="regName">Full Name *</label>
+                            <input type="text" id="regName" name="name" required placeholder="Your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regEmail">Email *</label>
+                            <input type="email" id="regEmail" name="email" required placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPhone">Phone *</label>
+                            <input type="tel" id="regPhone" name="phone" required placeholder="+1 (555) 123-4567">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regRole">Role *</label>
+                            <select id="regRole" name="role" required>
+                                <option value="">Select your role</option>
+                                <option value="student">Student</option>
+                                <option value="staff">Staff</option>
+                                <option value="faculty">Faculty</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regDepartment">Department *</label>
+                            <input type="text" id="regDepartment" name="department" required placeholder="e.g., Computer Science">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regYear">Year Level (if applicable)</label>
+                            <input type="text" id="regYear" name="year_level" placeholder="e.g., 2nd Year">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="view">
+                <div class="card">
+                    <h2>Log In</h2>
+                    <p class="card-subtitle">Access your account to receive notifications</p>
+
+                    <div id="loginMessage" class="message"></div>
+
+                    <form id="loginFormEl">
+                        <div class="form-group">
+                            <label for="loginName">Full Name *</label>
+                            <input type="text" id="loginName" name="name" required placeholder="Your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginEmail">Email *</label>
+                            <input type="email" id="loginEmail" name="email" required placeholder="your@email.com">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Log In</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications View -->
+        <div id="notificationsView" class="view">
+            <div class="card">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="showTab('notifications')">Notifications</button>
+                    <button class="tab-btn" onclick="showTab('account')">Account</button>
+                </div>
+
+                <div id="notificationsTab">
+                    <div id="notifMessage" class="message"></div>
+                    <div class="user-info">
+                        <p><strong>Logged in as:</strong> <span id="userName"></span></p>
+                        <p><strong>Role:</strong> <span id="userRole"></span></p>
+                    </div>
+
+                    <button class="btn btn-secondary btn-small" onclick="refreshNotifications()" style="margin-bottom: 16px;">🔄 Refresh</button>
+
+                    <div id="notificationsContainer"></div>
+                </div>
+
+                <div id="accountTab" style="display: none;">
+                    <div class="user-info">
+                        <p><strong>Name:</strong> <span id="accName"></span></p>
+                        <p><strong>Email:</strong> <span id="accEmail"></span></p>
+                        <p><strong>Phone:</strong> <span id="accPhone"></span></p>
+                        <p><strong>Department:</strong> <span id="accDept"></span></p>
+                        <p><strong>Role:</strong> <span id="accRole"></span></p>
+                    </div>
+
+                    <button class="btn btn-error" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Campus Visitor Alert System • Secure Notifications</p>
+    </div>
+
+    <script>
+        // Check localStorage for user ID and load appropriate view
+        document.addEventListener('DOMContentLoaded', function() {
+            const userId = localStorage.getItem('userId');
+            const userData = localStorage.getItem('userData');
+
+            if (userId && userData) {
+                showNotificationsView();
+                loadNotifications();
+                // Poll for notifications every 5 seconds
+                setInterval(loadNotifications, 5000);
+                // Request notification permission
+                requestNotificationPermission();
+            } else {
+                showAuthView();
+            }
+        });
+
+        // Toggle between registration and login
+        function toggleAuthMode(mode) {
+            const registerToggle = document.getElementById('registerToggle');
+            const loginToggle = document.getElementById('loginToggle');
+            const registerForm = document.getElementById('registerForm');
+            const loginForm = document.getElementById('loginForm');
+
+            if (mode === 'register') {
+                registerToggle.classList.add('active');
+                loginToggle.classList.remove('active');
+                registerForm.classList.add('active');
+                loginForm.classList.remove('active');
+            } else if (mode === 'login') {
+                loginToggle.classList.add('active');
+                registerToggle.classList.remove('active');
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+            }
+        }
+
+        function showTab(tab) {
+            const notifTab = document.getElementById('notificationsTab');
+            const accTab = document.getElementById('accountTab');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+
+            if (tab === 'notifications') {
+                notifTab.style.display = 'block';
+                accTab.style.display = 'none';
+                tabBtns[0].classList.add('active');
+                tabBtns[1].classList.remove('active');
+            } else {
+                notifTab.style.display = 'none';
+                accTab.style.display = 'block';
+                tabBtns[0].classList.remove('active');
+                tabBtns[1].classList.add('active');
+                displayAccountInfo();
+            }
+        }
+
+        function showAuthView() {
+            const authView = document.getElementById('authView');
+            const notifView = document.getElementById('notificationsView');
+
+            authView.classList.add('active');
+            notifView.classList.remove('active');
+        }
+
+        function showNotificationsView() {
+            document.getElementById('authView').classList.remove('active');
+            document.getElementById('notificationsView').classList.add('active');
+
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            document.getElementById('userName').textContent = userData.name;
+            document.getElementById('userRole').textContent = userData.role.toUpperCase();
+        }
+
+        // Handle registration form
+        document.getElementById('registrationFormEl').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('regName').value.trim(),
+                email: document.getElementById('regEmail').value.trim(),
+                phone: document.getElementById('regPhone').value.trim(),
+                role: document.getElementById('regRole').value,
+                department: document.getElementById('regDepartment').value.trim(),
+                year_level: document.getElementById('regYear').value.trim()
+            };
+
+            try {
+                const response = await fetch('/api/mobile-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'ok') {
+                    // Save user info to localStorage
+                    localStorage.setItem('userId', result.user_id);
+                    localStorage.setItem('userData', JSON.stringify({
+                        id: result.user_id,
+                        name: formData.name,
+                        email: formData.email,
+                        phone: formData.phone,
+                        role: formData.role,
+                        department: formData.department,
+                        year_level: formData.year_level
+                    }));
+
+                    showMessage('regMessage', `✓ Welcome ${result.name}! Registration successful.`, 'success');
+                    setTimeout(() => {
+                        showNotificationsView();
+                        loadNotifications();
+                        setInterval(loadNotifications, 5000);
+                        requestNotificationPermission();
+                    }, 1500);
+                } else {
+                    showMessage('regMessage', `✗ ${result.message}`, 'error');
+                }
+            } catch (err) {
+                showMessage('regMessage', `✗ Error: ${err.message}`, 'error');
+            }
+        });
+
+        // Handle login form
+        document.getElementById('loginFormEl').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('loginName').value.trim();
+            const email = document.getElementById('loginEmail').value.trim();
+
+            try {
+                const response = await fetch('/api/mobile-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'ok') {
+                    // Save user info to localStorage
+                    localStorage.setItem('userId', result.user_id);
+                    localStorage.setItem('userData', JSON.stringify({
+                        id: result.user_id,
+                        name: result.name,
+                        email: result.email,
+                        phone: result.phone,
+                        role: result.role,
+                        department: result.department,
+                        year_level: result.year_level
+                    }));
+
+                    showMessage('loginMessage', `✓ Welcome back, ${result.name}!`, 'success');
+                    setTimeout(() => {
+                        showNotificationsView();
+                        loadNotifications();
+                        setInterval(loadNotifications, 5000);
+                        requestNotificationPermission();
+                    }, 1500);
+                } else {
+                    showMessage('loginMessage', `✗ ${result.message}`, 'error');
+                }
+            } catch (err) {
+                showMessage('loginMessage', `✗ Error: ${err.message}`, 'error');
+            }
+        });
+
+        async function loadNotifications() {
+            const userId = localStorage.getItem('userId');
+            if (!userId) return;
+
+            try {
+                const response = await fetch(`/api/notifications/${userId}`);
+                const result = await response.json();
+
+                const container = document.getElementById('notificationsContainer');
+
+                if (result.status === 'ok') {
+                    if (result.notifications.length === 0) {
+                        container.innerHTML = `
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📭</div>
+                                <p>No pending notifications</p>
+                                <p style="font-size: 0.85rem; margin-top: 8px;">Visitors looking for you will appear here</p>
+                            </div>
+                        `;
+                    } else {
+                        container.innerHTML = result.notifications.map(notif => `
+                            <div class="notification-card">
+                                <h3>👤 ${escapeHtml(notif.visitor_name)} is here</h3>
+                                <p><strong>Purpose:</strong> ${escapeHtml(notif.purpose)}</p>
+                                <p><strong>Arrival Time:</strong> ${formatTime(notif.check_in_time)}</p>
+                                <p><strong>From:</strong> ${escapeHtml(notif.address)}</p>
+                                
+                                <div class="notification-actions">
+                                    <button class="btn btn-success btn-small" onclick="respondNotification('${notif.notification_id}', 'accepted')">
+                                        ✓ Accept
+                                    </button>
+                                    <button class="btn btn-error btn-small" onclick="respondNotification('${notif.notification_id}', 'declined')">
+                                        ✗ Decline
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('');
+
+                        // Show browser notification for new notifications
+                        if (result.notifications.length > 0 && 'Notification' in window && Notification.permission === 'granted') {
+                            const latestNotif = result.notifications[0];
+                            new Notification('👤 Visitor Alert', {
+                                body: `${latestNotif.visitor_name} is here looking for you. Purpose: ${latestNotif.purpose}`,
+                                icon: '/favicon.ico',
+                                tag: `visitor-${latestNotif.notification_id}`,
+                                requireInteraction: true
+                            });
+                        }
+                    }
+                } else {
+                    container.innerHTML = `<div class="empty-state"><p>Error loading notifications</p></div>`;
+                }
+            } catch (err) {
+                console.error('Error loading notifications:', err);
+            }
+        }
+
+        async function respondNotification(notificationId, response) {
+            const userId = localStorage.getItem('userId');
+            const userData = JSON.parse(localStorage.getItem('userData'));
+
+            try {
+                const res = await fetch('/api/notification-response', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        notification_id: notificationId,
+                        response: response,
+                        responder_id: userId,
+                        responder_name: userData.name
+                    })
+                });
+
+                const result = await res.json();
+
+                if (result.status === 'ok') {
+                    const message = response === 'accepted' ? 
+                        '✓ Visitor accepted!' : 
+                        '✗ Visitor declined';
+                    showMessage('notifMessage', message, 'success');
+                    setTimeout(() => loadNotifications(), 1000);
+                } else {
+                    showMessage('notifMessage', `✗ ${result.message}`, 'error');
+                }
+            } catch (err) {
+                showMessage('notifMessage', `✗ Error: ${err.message}`, 'error');
+            }
+        }
+
+        function refreshNotifications() {
+            loadNotifications();
+            showMessage('notifMessage', '✓ Refreshed', 'success');
+            setTimeout(() => {
+                document.getElementById('notifMessage').style.display = 'none';
+            }, 2000);
+        }
+
+        function displayAccountInfo() {
+            const userData = JSON.parse(localStorage.getItem('userData'));
+            document.getElementById('accName').textContent = userData.name;
+            document.getElementById('accEmail').textContent = userData.email;
+            document.getElementById('accPhone').textContent = userData.phone;
+            document.getElementById('accDept').textContent = userData.department;
+            document.getElementById('accRole').textContent = userData.role.toUpperCase();
+        }
+
+        function logout() {
+            // Clear user data from localStorage
+            localStorage.removeItem('userId');
+            localStorage.removeItem('userData');
+            
+            // Reset both forms
+            document.getElementById('registrationFormEl').reset();
+            document.getElementById('loginFormEl').reset();
+            
+            // Show auth view
+            showAuthView();
+            
+            // Switch to login tab for returning users
+            toggleAuthMode('login');
+            
+            // Show success message
+            setTimeout(() => {
+                showMessage('loginMessage', '✓ Logged out successfully. Log back in below.', 'success');
+            }, 100);
+        }
+
+        function showMessage(elementId, text, type) {
+            const msg = document.getElementById(elementId);
+            msg.textContent = text;
+            msg.className = `message ${type}`;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString();
+        }
+
+        // Request notification permission
+        function requestNotificationPermission() {
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        }
+
+        // Register Service Worker for offline support and installability
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+                .then(reg => {
+                    console.log('Service Worker registered');
+                    // Handle service worker messages for push notifications
+                    navigator.serviceWorker.addEventListener('message', event => {
+                        if (event.data && event.data.type === 'NOTIFICATION') {
+                            loadNotifications();
+                        }
+                    });
+                })
+                .catch(err => console.log('Service Worker registration failed:', err));
+        }
+    </script>
+</body>
+</html>

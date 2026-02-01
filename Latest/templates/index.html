@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visitor Log System</title>
+  <link rel="icon" href="img\1.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container logging-container">
+    <header class="top">
+      <div class="top-content">
+        <img src="img\2.png" alt="Logo" style="height:60px;width:auto;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.1);" />
+        <div>
+          <h1>Visitor Check-In</h1>
+          <p class="subtitle">Secure and professional visitor management</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="/admin-login" class="admin-link">🔐 Admin</a>
+      </div>
+    </header>
+
+    <main class="logging-grid">
+      <!-- Camera/Image on left -->
+      <section class="camera-section">
+        <div class="camera-card">
+          <h3>Visitor Photo</h3>
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <video id="cameraVideo" style="display:none;width:100%;border-radius:8px;"></video>
+            <canvas id="captureCanvas" style="display:none;"></canvas>
+            <img id="capturedImage" src="" alt="Captured visitor photo" style="display:none;width:100%;border-radius:8px;" />
+            <div class="placeholder-text">📷 Camera Feed</div>
+          </div>
+          <div class="camera-controls">
+            <button id="startCameraBtn" class="btn-secondary">Start Camera</button>
+            <button id="captureBtn" class="btn-primary" style="display:none;">Capture Photo</button>
+            <button id="retakeBtn" class="btn-secondary" style="display:none;">Retake</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Logging form on right -->
+      <section class="form-section">
+        <div class="form-card">
+          <h3>Visitor Information</h3>
+          <form id="logForm">
+            <div class="form-group">
+              <label for="name">Name *</label>
+              <input type="text" id="name" name="name" required placeholder="Full name" />
+            </div>
+
+            <div class="form-group">
+              <label for="address">Address *</label>
+              <textarea id="address" name="address" required placeholder="Street address, city, state, zip" rows="3"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="purpose">Purpose of Visit *</label>
+              <input type="text" id="purpose" name="purpose" required placeholder="e.g., Meeting, Delivery, Interview" />
+            </div>
+
+            <div class="form-group">
+              <label for="time">Check-In Time *</label>
+              <input type="datetime-local" id="time" name="time" required />
+            </div>
+
+            <div class="form-group">
+              <label for="office">Office Location *</label>
+              <select id="office" name="office" required>
+                <option value="">Select an office...</option>
+                <option value="main">Main Office</option>
+                <option value="branch1">Branch Office 1</option>
+                <option value="branch2">Branch Office 2</option>
+                <option value="support">Support Department</option>
+              </select>
+            </div>
+
+            <div class="form-group terms-compact">
+              <label class="terms-label">
+                <input type="checkbox" id="termsCheckbox" aria-label="I agree to the Terms and Conditions" />
+                <a href="#" id="termsLink" class="terms-link">Terms &amp; Conditions</a>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Submit Log</button>
+              <button type="button" id="notifyOfficeBtn" class="btn-secondary">Notify Office</button>
+              <button type="reset" class="btn-secondary">Clear</button>
+            </div>
+          </form>
+
+          <div id="submitMessage" class="message" style="display:none;"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Visitor Logging System — Secure Check-In</footer>
+  </div>
+
+  <script src="logging.js"></script>
+  <!-- Terms modal (will be filled on-demand) -->
+  <div id="termsModal" class="modal" style="display:none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Terms &amp; Conditions</h3>
+      </div>
+      <div id="termsModalContent" class="modal-body" style="max-height:64vh;overflow:auto;padding-top:8px;padding-bottom:8px;"></div>
+    </div>
+  </div>
+</body>
+</html>
